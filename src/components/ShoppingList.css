@@ -1,0 +1,218 @@
+/* Shopping List Styles */
+
+.shopping-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* Header */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.list-title {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.add-button {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.button-icon {
+  font-size: 32px;
+  line-height: 1;
+}
+
+/* Add Form */
+.add-form {
+  background-color: white;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.form-actions {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.form-actions button {
+  flex: 1;
+}
+
+/* Sections */
+.items-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.section-title {
+  color: var(--color-text);
+  margin: 0;
+  padding: 0 var(--spacing-sm);
+}
+
+/* Items List */
+.items-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* Item Card */
+.item-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  background-color: white;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  min-height: 80px;
+  transition: all 0.2s ease;
+}
+
+.item-card.purchased {
+  background-color: var(--color-background-secondary);
+  opacity: 0.8;
+}
+
+/* Checkbox Button */
+.item-check {
+  flex-shrink: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.checkbox.unchecked {
+  border: 3px solid var(--color-border);
+  background-color: white;
+}
+
+.checkbox.checked {
+  background-color: var(--color-success);
+  color: white;
+  border: 3px solid var(--color-success);
+}
+
+/* Item Content */
+.item-content {
+  flex: 1;
+  min-width: 0; /* Allow text to wrap */
+}
+
+.item-name {
+  font-size: var(--font-size-large);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--spacing-xs) 0;
+  word-wrap: break-word;
+}
+
+.item-card.purchased .item-name {
+  text-decoration: line-through;
+  color: var(--color-text-light);
+}
+
+.item-meta {
+  font-size: var(--font-size-base);
+  color: var(--color-text-light);
+  margin: 0;
+}
+
+/* Delete Button */
+.item-delete {
+  flex-shrink: 0;
+  padding: var(--spacing-sm);
+  background-color: var(--color-background-secondary);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 28px;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.item-delete:hover {
+  background-color: #fee2e2;
+  border-color: var(--color-danger);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-xl);
+  background-color: white;
+  border-radius: var(--radius-md);
+  margin-top: var(--spacing-lg);
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: var(--spacing-md);
+}
+
+.empty-text {
+  font-size: var(--font-size-xlarge);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+}
+
+.empty-subtext {
+  font-size: var(--font-size-large);
+  color: var(--color-text-light);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .item-card {
+    min-height: 70px;
+    padding: var(--spacing-sm);
+  }
+
+  .checkbox {
+    width: 36px;
+    height: 36px;
+    font-size: 24px;
+  }
+
+  .item-delete {
+    font-size: 24px;
+  }
+}
