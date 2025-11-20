@@ -1,0 +1,119 @@
+/* Dashboard Styles */
+
+.dashboard {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-background-secondary);
+}
+
+/* Header */
+.dashboard-header {
+  background-color: var(--color-primary);
+  color: white;
+  padding: var(--spacing-lg) var(--spacing-md);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dashboard-title {
+  color: white;
+  margin: 0;
+}
+
+.btn-small {
+  font-size: var(--font-size-base);
+  padding: var(--spacing-sm) var(--spacing-md);
+  min-height: 48px;
+}
+
+/* Navigation */
+.dashboard-nav {
+  display: flex;
+  background-color: white;
+  border-bottom: 2px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md);
+  min-height: 80px;
+  background-color: white;
+  border: none;
+  border-bottom: 4px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--color-text-light);
+  border-radius: 0;
+}
+
+.nav-button:hover {
+  background-color: var(--color-background-secondary);
+}
+
+.nav-button.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+  background-color: var(--color-background-secondary);
+}
+
+.nav-icon {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.nav-label {
+  font-size: var(--font-size-large);
+  font-weight: 600;
+}
+
+/* Content */
+.dashboard-content {
+  flex: 1;
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+}
+
+/* Loading and Error States */
+.loading-container,
+.error-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .nav-icon {
+    font-size: 28px;
+  }
+
+  .nav-label {
+    font-size: var(--font-size-base);
+  }
+
+  .nav-button {
+    min-height: 70px;
+  }
+}

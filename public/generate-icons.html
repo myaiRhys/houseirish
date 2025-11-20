@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Generate PWA Icons</title>
+</head>
+<body>
+  <h1>PWA Icon Generator</h1>
+  <p>This page generates simple placeholder icons for the PWA.</p>
+  <p>For production, use a proper icon generator like <a href="https://realfavicongenerator.net/">RealFaviconGenerator</a></p>
+
+  <canvas id="canvas192" width="192" height="192" style="display: none;"></canvas>
+  <canvas id="canvas512" width="512" height="512" style="display: none;"></canvas>
+
+  <button onclick="generateIcons()">Generate Icons</button>
+
+  <div id="output"></div>
+
+  <script>
+    function generateIcons() {
+      // Generate 192x192 icon
+      const canvas192 = document.getElementById('canvas192');
+      const ctx192 = canvas192.getContext('2d');
+
+      // Blue background
+      ctx192.fillStyle = '#2563eb';
+      ctx192.fillRect(0, 0, 192, 192);
+
+      // White house emoji/icon
+      ctx192.font = 'bold 120px Arial';
+      ctx192.textAlign = 'center';
+      ctx192.textBaseline = 'middle';
+      ctx192.fillStyle = 'white';
+      ctx192.fillText('🏠', 96, 96);
+
+      // Generate 512x512 icon
+      const canvas512 = document.getElementById('canvas512');
+      const ctx512 = canvas512.getContext('2d');
+
+      ctx512.fillStyle = '#2563eb';
+      ctx512.fillRect(0, 0, 512, 512);
+
+      ctx512.font = 'bold 320px Arial';
+      ctx512.textAlign = 'center';
+      ctx512.textBaseline = 'middle';
+      ctx512.fillStyle = 'white';
+      ctx512.fillText('🏠', 256, 256);
+
+      // Create download links
+      const output = document.getElementById('output');
+      output.innerHTML = '<h2>Download Icons:</h2>';
+
+      // 192x192
+      canvas192.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'pwa-192x192.png';
+        link.textContent = 'Download pwa-192x192.png';
+        link.style.display = 'block';
+        link.style.margin = '10px 0';
+        output.appendChild(link);
+      });
+
+      // 512x512
+      canvas512.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'pwa-512x512.png';
+        link.textContent = 'Download pwa-512x512.png';
+        link.style.display = 'block';
+        link.style.margin = '10px 0';
+        output.appendChild(link);
+      });
+
+      const instructions = document.createElement('p');
+      instructions.style.marginTop = '20px';
+      instructions.innerHTML = '<strong>Instructions:</strong><br>1. Click both download links<br>2. Save the files to the public/ folder<br>3. Delete this generate-icons.html file';
+      output.appendChild(instructions);
+    }
+  </script>
+</body>
+</html>
